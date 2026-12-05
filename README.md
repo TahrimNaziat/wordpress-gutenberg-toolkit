@@ -35,6 +35,10 @@ node tests/editor-test.cjs
 
 The automated tests use lightweight WordPress API doubles. They verify renderer branch behavior, output escaping calls, URL and enum handling, block registration and editor control callbacks. They do not establish actual WordPress runtime compatibility, browser behavior or the correctness of WordPress's own escaping routines.
 
+## Browser verification
+
+Three standalone Chromium viewport scenarios passed (375px, 768px and 1280px), including layout overflow, semantic headings and keyboard focus. See [reproducible browser smoke tests](BROWSER-TESTS.md). This uses actual PHP output and CSS with WordPress API doubles, not a running WordPress editor.
+
 ## Manual acceptance gate (pending)
 
 - Activate on a clean WordPress installation; confirm no PHP errors or editor console errors.
