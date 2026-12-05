@@ -1,0 +1,18 @@
+.wp-block-portfolio-toolkit-notice.gnt-notice {
+    box-sizing: border-box;
+    border: 1px solid #b9cad8;
+    border-inline-start: 5px solid #17568b;
+    border-radius: 6px;
+    background: #f1f7fc;
+    color: #162738;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    overflow-wrap: anywhere;
+}
+.wp-block-portfolio-toolkit-notice.gnt-notice--success { background: #edf8f0; border-color: #28673e; }
+.wp-block-portfolio-toolkit-notice.gnt-notice--warning { background: #fff8e5; border-color: #805700; }
+.gnt-notice .gnt-notice__type { font-size: .875rem; font-weight: 700; margin: 0 0 .5rem; }
+.gnt-notice .gnt-notice__heading { color: inherit; margin: 0 0 .5rem; }
+.gnt-notice .gnt-notice__message { white-space: pre-wrap; margin: 0 0 .75rem; }
+.gnt-notice .gnt-notice__link { color: #124979; text-decoration: underline; text-underline-offset: .15em; }
+.gnt-notice .gnt-notice__link:focus-visible { outline: 3px solid #124979; outline-offset: 4px; }
+.gnt-notice > :last-child { margin-bottom: 0; }

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "portfolio-toolkit/notice",
+  "version": "0.1.0",
+  "title": "Accessible Notice",
+  "category": "text",
+  "icon": "info-outline",
+  "description": "Present a short notice with an optional resource link.",
+  "textdomain": "gutenberg-notice-toolkit",
+  "attributes": {
+    "heading": {"type": "string", "default": "Important information"},
+    "message": {"type": "string", "default": "Add your message here."},
+    "variant": {"type": "string", "enum": ["info", "success", "warning"], "default": "info"},
+    "level": {"type": "number", "enum": [2, 3, 4], "default": 2},
+    "linkLabel": {"type": "string", "default": ""},
+    "linkUrl": {"type": "string", "default": ""}
+  },
+  "supports": {"html": false, "customClassName": false, "anchor": false},
+  "editorScript": "file:./index.js",
+  "style": "file:./style.css",
+  "render": "file:./render.php"
+}
