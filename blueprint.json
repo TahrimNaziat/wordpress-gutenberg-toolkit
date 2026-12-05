@@ -1,0 +1,34 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/",
+  "login": true,
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "steps": [
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "git:directory",
+        "url": "https://github.com/TahrimNaziat/wordpress-gutenberg-toolkit",
+        "ref": "main",
+        "refType": "branch"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "blogname": "Gutenberg Notice Toolkit – Demo",
+        "blogdescription": "Synthetic sample data on a disposable Playground site"
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require_once '/wordpress/wp-load.php'; if (!WP_Block_Type_Registry::get_instance()->is_registered('portfolio-toolkit/notice')) { throw new RuntimeException('Notice block not registered'); } $content = ''; foreach (json_decode('[{\"variant\":\"info\",\"level\":2,\"heading\":\"Scheduled maintenance\",\"message\":\"This disposable demonstration site will be used to test the block editor.\",\"linkLabel\":\"Example information\",\"linkUrl\":\"https://example.org/\"},{\"variant\":\"success\",\"level\":2,\"heading\":\"Update complete\",\"message\":\"The example changes have been saved.\"},{\"variant\":\"warning\",\"level\":2,\"heading\":\"Review required\",\"message\":\"Review settings before continuing.\"}]', true, 16, JSON_THROW_ON_ERROR) as $attributes) { $content .= serialize_block(array('blockName'=>'portfolio-toolkit/notice','attrs'=>$attributes,'innerBlocks'=>array(),'innerHTML'=>'','innerContent'=>array())); } $id = wp_insert_post(array('post_title'=>'Portfolio notice demonstration','post_name'=>'portfolio-notices','post_type'=>'page','post_status'=>'publish','post_content'=>$content), true); if (is_wp_error($id) || !$id) { throw new RuntimeException('Could not create sample page'); } $saved = get_post($id); $blocks = parse_blocks($saved->post_content); if (count($blocks)!==3) { throw new RuntimeException('Unexpected block count'); } $rendered=do_blocks($saved->post_content); foreach (array('info','success','warning') as $variant) { if (strpos($rendered, 'gnt-notice--'.$variant)===false) { throw new RuntimeException('Missing notice variant: '.$variant); } } update_option('show_on_front','page'); update_option('page_on_front',$id); echo 'PASS: actual WordPress registration, saved block parsing and PHP rendering';"
+    }
+  ]
+}
