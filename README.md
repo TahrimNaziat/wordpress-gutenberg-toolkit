@@ -39,6 +39,12 @@ The automated tests use lightweight WordPress API doubles. They verify renderer 
 
 Three standalone Chromium viewport scenarios passed (375px, 768px and 1280px), including layout overflow, semantic headings and keyboard focus. See [reproducible browser smoke tests](BROWSER-TESTS.md). This uses actual PHP output and CSS with WordPress API doubles, not a running WordPress editor.
 
+## Interactive WordPress demonstration
+
+[Launch in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https%3A%2F%2Fraw.githubusercontent.com%2FTahrimNaziat%2Fwordpress-gutenberg-toolkit%2Fmain%2Fblueprint.json)
+
+The [Blueprint](blueprint.json) installs the plugin from the public main branch, creates a synthetic front page containing all three notices, and asserts registration, saved block parsing and rendering. The setup uses a disposable site; no credentials, live customer content or paid services are required. Actual Blueprint execution and editor interaction remain pending verification. For a stable historical test, record the source commit and WordPress/PHP versions used.
+
 ## Manual acceptance gate (pending)
 
 - Activate on a clean WordPress installation; confirm no PHP errors or editor console errors.
