@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // Isolated renderer tests with lightweight WordPress API doubles; NOT a WordPress integration test.
 define( 'ABSPATH', __DIR__ );
 function __( $value, $domain ) { return $value; }
